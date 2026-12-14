@@ -1,0 +1,180 @@
+% Como a plataforma apoia o professor: do diagnóstico à multiplicação
+% BitMath Atlas. Projeto LaTeX gerado a partir do site; compila com pdfLaTeX (padrão do Overleaf).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newunicodechar}
+\newunicodechar{−}{\textminus}
+\usepackage{tgschola}            % texto: TeX Gyre Schola, um Century Schoolbook
+\usepackage{tgadventor}          % títulos: TeX Gyre Adventor
+\renewcommand{\sfdefault}{qag}
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,booktabs,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{tinta}{HTML}{12231D}
+\definecolor{tinta2}{HTML}{4C6158}
+\definecolor{tinta3}{HTML}{7E918A}
+\definecolor{linha}{HTML}{DCE6E0}
+\definecolor{papel2}{HTML}{F3F7F4}
+\definecolor{selva}{HTML}{1E8F6E}
+\definecolor{selvaclara}{HTML}{E4F2ED}
+\definecolor{ambar}{HTML}{F2B33D}
+\definecolor{destaquecor}{HTML}{1E8F6E}
+
+\hypersetup{pdftitle={Como a plataforma apoia o professor: do diagnóstico à multiplicação},pdfauthor={BitMath Atlas},pdflang={pt-BR},pdfsubject={Prática docente}}
+
+\linespread{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.58em}
+\raggedbottom
+\color{tinta}
+
+\titleformat{\section}{\sffamily\bfseries\large\color{destaquecor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.35em}
+\setlist{itemsep=0.35em,topsep=0.3em,leftmargin=1.6em}
+\setlist[enumerate]{label=\textsf{\textbf{\color{destaquecor}\arabic*.}}}
+\setlist[itemize]{label=\textcolor{destaquecor}{\textbullet}}
+
+\captionsetup{hypcap=false,font={small,color=tinta2},labelfont={sf,bf},labelsep=period,justification=raggedright,singlelinecheck=false}
+
+\newenvironment{figura}{\par\medskip\begin{tcolorbox}[enhanced,colback=papel2,colframe=papel2,arc=3mm,boxrule=0pt,left=4mm,right=4mm,top=4mm,bottom=3mm]\centering}{\end{tcolorbox}\medskip}
+\newcommand{\legenda}[1]{\par\vspace{2mm}\captionof{figure}{#1}}
+
+\newenvironment{destaque}{\par\medskip\begin{tcolorbox}[enhanced,blanker,borderline west={1.4mm}{0pt}{ambar},left=6mm,top=1mm,bottom=1mm,fontupper=\sffamily\bfseries\Large\color{tinta}]\linespread{1.2}\selectfont}{\end{tcolorbox}\medskip}
+
+\newenvironment{dica}[1]{\par\medskip\begin{tcolorbox}[enhanced,colback=selvaclara,colframe=selvaclara,arc=3mm,boxrule=0pt,left=5mm,right=5mm,top=4mm,bottom=4mm]\textsf{\textbf{#1}}\enspace}{\end{tcolorbox}\medskip}
+
+\newenvironment{referencias}{\begin{enumerate}[label={\arabic*.},font=\small\color{tinta2},leftmargin=1.8em,itemsep=0.25em]\small\color{tinta2}\raggedright}{\end{enumerate}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{tinta3}BitMath Atlas\enspace·\enspace Prática docente}
+\fancyfoot[R]{\footnotesize\sffamily\color{tinta3}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\sffamily\color{tinta3}\thepage}}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent\includegraphics[width=\linewidth]{figuras/capa.pdf}
+
+\vspace{7mm}
+{\sffamily\bfseries\small\color{destaquecor}Prática docente\enspace·\enspace14 min de leitura\par}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{tinta}Como a plataforma apoia o professor: do diagnóstico à multiplicação\par}
+\vspace{4mm}
+{\large\color{tinta2}O que o BitMath oferece ao professor: mapa de defasagem, planejador de aulas, oficinas desplugadas, tutor com salvaguardas e métricas da turma.\par}
+\vspace{3mm}
+{\sffamily\small\color{tinta3}BitMath Atlas\par}
+\vspace{4mm}
+{\color{linha}\rule{\linewidth}{0.6pt}}
+\vspace{2mm}
+
+Um professor com três turmas de 9º ano no mesmo dia tem o mesmo conteúdo no Livro do Estudante e três situações diferentes. Em uma turma, metade da sala ainda tem dificuldade com a tabuada. Em outra, um grupo já resolve equações de cabeça e fica sem desafio. Na terceira, ninguém fez a lição porque a semana foi de provas externas.
+
+Na prática, esse professor precisa preparar três aulas. Para isso, o que mais falta é tempo.
+
+\section*{O tempo de planejamento}
+
+Na pesquisa internacional TALIS 2013, da OCDE, os professores dos países participantes declararam dedicar, em média, cerca de sete horas por semana a planejar e preparar aulas, além do tempo em sala. Para quem acumula turmas e escolas, preparar material diferenciado para cada nível acaba ficando para o fim de semana. Ao mesmo tempo, segundo a análise do Todos Pela Educação sobre o Saeb 2025, apenas 18,8\% dos estudantes do 9º ano da rede pública atingem aprendizagem adequada em matemática. A recomposição da aprendizagem depende de diagnóstico detalhado e de atividades ajustadas a cada grupo, tarefas que consomem muito tempo.
+
+O BitMath começou como um prompt de tutoria socrática e depois virou plataforma, em uma pesquisa de mestrado profissional do ICMC-USP. A premissa do produto está escrita no rodapé: a IA apoia a mediação docente e não a substitui. Por isso, a plataforma automatiza as tarefas repetitivas e deixa para o professor o tempo de observar a turma e decidir o que fazer.
+
+\section*{Os quatro momentos}
+
+A plataforma organiza o trabalho em quatro momentos, que podem durar uma aula ou um bimestre inteiro.
+
+\begin{figura}
+\includegraphics[width=\linewidth]{figuras/figura-1.pdf}
+\legenda{Os quatro momentos do BitMath, da sondagem à multiplicação entre pares.}
+\end{figura}
+
+\textbf{Diagnóstico e curadoria.} Um desafio rápido de seis perguntas, sem nota, com a opção “ainda não sei”, indica por onde cada estudante começa. Na área docente, o professor marca o nível predominante da turma em cada Aprendizagem Essencial, usando a mesma escala do SARESP: Abaixo do Básico, Básico, Adequado e Avançado. Essas marcações alimentam o mapa de defasagem e, depois, o planejador.
+
+\textbf{Debate crítico sobre IA.} Antes de usar o tutor, a turma conversa sobre dependência cognitiva, plágio e uso ético. A discussão parte da comparação entre um pedido simples (“me dá a resposta de 2x + 5 = 17”) e um pedido estruturado, que pede ajuda sem resposta pronta.
+
+\textbf{Tutor socrático em duplas.} As duplas usam o montador de prompt em cinco partes (papel, contexto, tarefa, regras e formato) e conversam com o Bit, que orienta sem dar a resposta.
+
+\textbf{Avaliação e multiplicação.} Os estudantes avaliam a experiência, o desafio rápido é refeito, e o professor compara início e fim. O que funcionou é compartilhado com colegas, em diário de bordo e na multiplicação entre pares.
+
+\section*{O planejador de aulas}
+
+Cada escola tem o seu modelo de plano de aula. No planejador do BitMath, o professor envia o modelo que precisa entregar, em Word, Excel, Google Docs ou texto colado, e escolhe o período e as turmas. A IA preenche apenas o que está em branco e mantém a estrutura e os dados que já estavam no arquivo. As aulas do Livro do Estudante e as Aprendizagens Essenciais do período entram automaticamente. O plano precisa ser revisado pelo professor antes de ser usado.
+
+O plano gerado segue os princípios de instrução de Barak Rosenshine (2012), que sintetizam pesquisas sobre o que professores eficazes fazem: começar com uma revisão curta, apresentar o conteúdo novo em pequenos passos, fazer muitas perguntas e verificar as respostas de todos, oferecer modelos, guiar a prática, verificar a compreensão, buscar alta taxa de acerto, usar andaimes nas tarefas difíceis, monitorar a prática independente e revisar semanal e mensalmente. Em cada momento, o plano sugere técnicas de Doug Lemov (\emph{Aula Nota 10}), com exemplos de fala: chamar estudantes sem esperar a mão levantada, dar tempo de espera depois da pergunta e encerrar com um bilhete de saída.
+
+\begin{dica}{Recuperação e aprofundamento na mesma aula.}
+Se o professor informa quantos estudantes estão em cada nível, o plano traz o que cada grupo faz. Depois da aula, basta atualizar os números: o mapa de defasagem passa a usar o nível com mais estudantes.
+\end{dica}
+
+\section*{Oficinas desplugadas}
+
+Nem toda escola tem laboratório, e a Lei nº 15.100/2025 restringiu o uso de celulares, que ficou permitido em sala apenas para fins estritamente pedagógicos, com orientação do professor. Por isso, metade das peças de atividade do catálogo é desplugada. O gerador de oficinas monta, para 26 conteúdos, cartas-problema, peças para recortar, folhas de atividade, papéis do grupo e gabarito, em cores ou em preto e branco.
+
+A computação desplugada já foi bastante estudada. O projeto \emph{Computer Science Unplugged} (Bell et al., 2009) mostrou que é possível trabalhar conceitos centrais da computação com papel, cartas e movimento. No Brasil, a tese de Christian Brackmann (UFRGS, 2017) investigou atividades desplugadas para o desenvolvimento do pensamento computacional na Educação Básica. Nas fichas do BitMath, as peças “Bit humano”, “Programa embaralhado”, “Caça ao erro”, “Complete o programa”, “Crie um problema” e “Bilhete de saída” pedem apenas uma impressora e uma tesoura.
+
+\section*{O que a pesquisa diz sobre IA na aula de matemática}
+
+Em 2025, um experimento publicado na revista PNAS por Bastani e colegas acompanhou quase mil estudantes de Ensino Médio em aulas de matemática. Os que praticaram com uma IA sem limites, no estilo de um chat comum, foram melhor durante a prática e 17\% pior na prova sem IA do que os que não a usaram. O grupo que usou um tutor com salvaguardas pedagógicas não teve esse prejuízo. O estudo indica que o efeito da IA na aprendizagem depende das regras com que ela é usada.
+
+O Bit segue regras desse tipo: nunca entrega a resposta final nem a resolução completa; faz uma pergunta por vez; trata o erro como pista; pede que o estudante confira o próprio resultado; fala só de matemática e não pede dados pessoais. A ajuda tem três níveis (pista leve, pergunta guiada e exemplo parecido com outros números), e o estudante pode dizer como está se sentindo. Para quem chega ansioso, o Bit começa acolhendo, usa números pequenos e comemora cada passo. A ansiedade matemática prejudica o desempenho nas tarefas que exigem memória de trabalho (Ashcraft, 2002).
+
+\begin{destaque}
+No experimento, o grupo que usou o tutor com salvaguardas não teve prejuízo na prova sem IA.
+\end{destaque}
+
+\section*{Métricas da turma}
+
+O painel do professor usa o modelo GQM, \emph{Goal, Question, Metric}, proposto por Basili e colegas para a engenharia de software e adaptado aqui para a sala de aula. Primeiro se define o objetivo. Depois, as perguntas que mostram se o objetivo foi atingido. Por último, as métricas que respondem a essas perguntas.
+
+\begin{figura}
+\includegraphics[width=\linewidth]{figuras/figura-2.pdf}
+\legenda{Uma árvore GQM: do objetivo às perguntas e das perguntas às métricas.}
+\end{figura}
+
+Os dados vêm das próprias interações: percepção dos estudantes em uma escala de 1 a 5, desafio rápido no início e no fim, acertos nos jogos, tipo de pergunta feita ao Bit e, do lado docente, a usabilidade medida pela escala SUS (Brooke, 1996). Tudo pode ser baixado em planilha ou em relatório Word. Com esses dados, o professor tem elementos para decidir o que fazer na semana seguinte.
+
+\section*{O que o Atlas acrescenta}
+
+O BitMath Atlas, proposta de evolução apresentada nesta página, organiza o que a plataforma já faz em uma camada de busca por habilidade. O professor começa pela habilidade que quer trabalhar, e não pela ferramenta. O mapa mostra as 128 Aprendizagens Essenciais de Matemática dos guias de 2027 da rede estadual paulista, do 1º ano à 3ª série, coloridas por unidade temática. A matriz cruza cada unidade com os pilares do pensamento computacional. A tipologia organiza as atividades em doze peças e cinco famílias: explorar, construir, depurar, criar e explicar, verificar. Cada conteúdo tem uma ficha completa, com carta-problema, programa, peça errada, pergunta socrática, bilhete de saída e variações para os quatro níveis do SARESP, pronta para imprimir como livro.
+
+\begin{itemize}
+  \item \textbf{Para a aula de amanhã:} busque a habilidade, escolha a peça de atividade adequada ao nível da turma e imprima.
+  \item \textbf{Para o bimestre:} use o mapa de defasagem para formar grupos e encadear habilidades de base de anos anteriores.
+  \item \textbf{Para a coordenação:} acompanhe, por habilidade, onde a escola avança e onde precisa de reforço.
+\end{itemize}
+
+\section*{Privacidade dos estudantes}
+
+O BitMath não pede cadastro, nome, e-mail ou telefone dos estudantes. O apelido é opcional, e o progresso fica guardado no próprio aparelho. As mensagens enviadas ao tutor vão para um serviço de IA apenas para gerar a resposta, e a página avisa isso. Esse cuidado segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e se relaciona com a habilidade EF08CO08 da BNCC Computação, que pede distinguir os tipos de dados pessoais solicitados em espaços digitais e os riscos associados.
+
+Com o planejamento e o diagnóstico apoiados pela plataforma, sobra mais tempo de aula para ouvir os estudantes explicarem, com as próprias palavras, por que o Bit errou.
+
+\section*{Referências}
+\begin{referencias}
+  \item Ashcraft, M. H. Math anxiety: personal, educational, and cognitive consequences. Current Directions in Psychological Science, 11(5), 181–185, 2002.
+  \item Bastani, H.; Bastani, O.; Sungu, A.; Ge, H.; Kabakcı, Ö.; Mariman, R. Generative AI without guardrails can harm learning: evidence from high school mathematics. PNAS, 122(26), e2422633122, 2025.
+  \item Basili, V. R.; Caldiera, G.; Rombach, H. D. The Goal Question Metric approach. In: Encyclopedia of Software Engineering. Wiley, 1994.
+  \item Bell, T.; Alexander, J.; Freeman, I.; Grimley, M. Computer Science Unplugged: school students doing real computing without computers. New Zealand Journal of Applied Computing and Information Technology, 13(1), 20–29, 2009.
+  \item Brackmann, C. P. Desenvolvimento do pensamento computacional através de atividades desplugadas na Educação Básica. Tese (Doutorado em Informática na Educação), UFRGS, 2017.
+  \item Brasil. Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais).
+  \item Brasil. Lei nº 15.100, de 13 de janeiro de 2025. Dispõe sobre a utilização de aparelhos eletrônicos portáteis pessoais nos estabelecimentos de ensino.
+  \item Brooke, J. SUS: a quick and dirty usability scale. In: Jordan, P. W. et al. (org.). Usability Evaluation in Industry. London: Taylor \& Francis, 1996.
+  \item Lemov, D. Teach Like a Champion. San Francisco: Jossey-Bass, 2010. (Ed. bras.: Aula Nota 10.)
+  \item OCDE. TALIS 2013 Results: An International Perspective on Teaching and Learning. Paris: OECD Publishing, 2014.
+  \item Pedreira, K. D. Uso de inteligência artificial na recuperação da aprendizagem matemática na educação básica. Dissertação (Mestrado Profissional em Ensino de Computação), ICMC-USP, 2026. Produto educacional: BitMath.
+  \item Rosenshine, B. Principles of instruction: research-based strategies that all teachers should know. American Educator, 36(1), 12–19, 2012.
+  \item Todos Pela Educação. Evolução dos níveis de aprendizagem na Educação Básica: análise do Saeb 2025. 2026.
+\end{referencias}
+
+\par\vspace{5mm}\noindent\begin{minipage}{\linewidth}\footnotesize\color{tinta3}\textbf{Nota.} Protótipo conceitual de evolução do BitMath, produto educacional da dissertação “Uso de inteligência artificial na recuperação da aprendizagem matemática na educação básica”, de Karina Depeder Pedreira (Mestrado Profissional em Ensino de Computação, ICMC-USP, 2026). Este texto não é a versão oficial do produto. A IA apoia a mediação docente e não a substitui.\end{minipage}
+\end{document}

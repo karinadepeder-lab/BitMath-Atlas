@@ -1,0 +1,6 @@
+Matemática e algoritmo: a mesma ideia com dois nomes
+Projeto LaTeX do BitMath Atlas, pronto para o Overleaf.
+
+Para abrir no Overleaf: New Project > Upload Project e escolha este arquivo .zip.
+O documento principal é main.tex e compila com pdfLaTeX, o compilador padrão do Overleaf.
+As ilustrações estão na pasta figuras, em PDF vetorial.

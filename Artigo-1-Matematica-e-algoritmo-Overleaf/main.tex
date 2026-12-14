@@ -1,0 +1,189 @@
+% Matemática e algoritmo: a mesma ideia com dois nomes
+% BitMath Atlas. Projeto LaTeX gerado a partir do site; compila com pdfLaTeX (padrão do Overleaf).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newunicodechar}
+\newunicodechar{−}{\textminus}
+\usepackage{tgschola}            % texto: TeX Gyre Schola, um Century Schoolbook
+\usepackage{tgadventor}          % títulos: TeX Gyre Adventor
+\renewcommand{\sfdefault}{qag}
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,booktabs,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{tinta}{HTML}{12231D}
+\definecolor{tinta2}{HTML}{4C6158}
+\definecolor{tinta3}{HTML}{7E918A}
+\definecolor{linha}{HTML}{DCE6E0}
+\definecolor{papel2}{HTML}{F3F7F4}
+\definecolor{selva}{HTML}{1E8F6E}
+\definecolor{selvaclara}{HTML}{E4F2ED}
+\definecolor{ambar}{HTML}{F2B33D}
+\definecolor{destaquecor}{HTML}{3E8EDE}
+
+\hypersetup{pdftitle={Matemática e algoritmo: a mesma ideia com dois nomes},pdfauthor={BitMath Atlas},pdflang={pt-BR},pdfsubject={Fundamentos}}
+
+\linespread{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.58em}
+\raggedbottom
+\color{tinta}
+
+\titleformat{\section}{\sffamily\bfseries\large\color{destaquecor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.35em}
+\setlist{itemsep=0.35em,topsep=0.3em,leftmargin=1.6em}
+\setlist[enumerate]{label=\textsf{\textbf{\color{destaquecor}\arabic*.}}}
+\setlist[itemize]{label=\textcolor{destaquecor}{\textbullet}}
+
+\captionsetup{hypcap=false,font={small,color=tinta2},labelfont={sf,bf},labelsep=period,justification=raggedright,singlelinecheck=false}
+
+\newenvironment{figura}{\par\medskip\begin{tcolorbox}[enhanced,colback=papel2,colframe=papel2,arc=3mm,boxrule=0pt,left=4mm,right=4mm,top=4mm,bottom=3mm]\centering}{\end{tcolorbox}\medskip}
+\newcommand{\legenda}[1]{\par\vspace{2mm}\captionof{figure}{#1}}
+
+\newenvironment{destaque}{\par\medskip\begin{tcolorbox}[enhanced,blanker,borderline west={1.4mm}{0pt}{ambar},left=6mm,top=1mm,bottom=1mm,fontupper=\sffamily\bfseries\Large\color{tinta}]\linespread{1.2}\selectfont}{\end{tcolorbox}\medskip}
+
+\newenvironment{dica}[1]{\par\medskip\begin{tcolorbox}[enhanced,colback=selvaclara,colframe=selvaclara,arc=3mm,boxrule=0pt,left=5mm,right=5mm,top=4mm,bottom=4mm]\textsf{\textbf{#1}}\enspace}{\end{tcolorbox}\medskip}
+
+\newenvironment{referencias}{\begin{enumerate}[label={\arabic*.},font=\small\color{tinta2},leftmargin=1.8em,itemsep=0.25em]\small\color{tinta2}\raggedright}{\end{enumerate}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{tinta3}BitMath Atlas\enspace·\enspace Fundamentos}
+\fancyfoot[R]{\footnotesize\sffamily\color{tinta3}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\sffamily\color{tinta3}\thepage}}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent\includegraphics[width=\linewidth]{figuras/capa.pdf}
+
+\vspace{7mm}
+{\sffamily\bfseries\small\color{destaquecor}Fundamentos\enspace·\enspace12 min de leitura\par}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{tinta}Matemática e algoritmo: a mesma ideia com dois nomes\par}
+\vspace{4mm}
+{\large\color{tinta2}Por que montar um programa mostra se a turma entendeu a conta, e como usar essa ideia na aula de matemática.\par}
+\vspace{3mm}
+{\sffamily\small\color{tinta3}BitMath Atlas\par}
+\vspace{4mm}
+{\color{linha}\rule{\linewidth}{0.6pt}}
+\vspace{2mm}
+
+“Professora, eu sei fazer. Só não sei explicar.” Quem dá aula de matemática já ouviu essa frase. Muitas vezes, o estudante que diz isso reconhece o formato do exercício e repete o procedimento, mas ainda não entende por que ele funciona. Uma forma de verificar é pedir que ele ensine o passo a passo a alguém que não sabe nada do assunto e que não completa sozinho o que ficou faltando.
+
+O computador é esse tipo de aluno. Nas aulas do BitMath, quem faz esse papel é o Bit, um robô que executa exatamente o que as peças do programa mandam. Se a conta estiver certa, ele chega ao resultado. Se estiver errada, ele erra do mesmo jeito, e a turma pode olhar para o erro e procurar onde está o problema.
+
+\section*{Uma palavra que nasceu na matemática}
+
+A palavra “algoritmo” vem do nome de um matemático. No século IX, em Bagdá, Muhammad ibn Musa al-Khwārizmī escreveu sobre os procedimentos de cálculo com os algarismos indo-arábicos. Na tradução para o latim, o nome do autor virou \emph{Algoritmi}, e o termo passou a indicar os próprios procedimentos. Bem antes dele, por volta de 300 a.C., Euclides registrou nos \emph{Elementos} um método para encontrar o maior divisor comum de dois números, que até hoje aparece nos livros de programação: divide-se um número pelo outro, guarda-se o resto e repete-se o processo até o resto ser zero.
+
+\begin{figura}
+\includegraphics[width=\linewidth]{figuras/figura-1.pdf}
+\legenda{O algoritmo de Euclides em peças do Bit. Com 48 e 18, a memória passa por (18, 12), (12, 6) e (6, 0): o mdc é 6.}
+\end{figura}
+
+Em 1843, Ada Lovelace publicou, em suas notas sobre a Máquina Analítica de Charles Babbage, uma sequência de operações para calcular os números de Bernoulli, que costuma ser citada como o primeiro programa de computador publicado. Nos três casos, o algoritmo aparece como uma forma de escrever a matemática com precisão suficiente para que outra pessoa, ou uma máquina, consiga executá-la.
+
+\section*{As cinco propriedades de um algoritmo}
+
+Donald Knuth, autor de \emph{The Art of Computer Programming}, descreve cinco propriedades de um algoritmo: ele termina depois de um número finito de passos; cada passo é definido com precisão; recebe entradas; produz saídas; e cada operação é simples o bastante para ser feita, em princípio, por uma pessoa com lápis e papel. Essa lista também serve como roteiro para avaliar a resolução de um problema em sala. O quadro a seguir aplica as cinco propriedades ao problema do desconto de 15\%, que está no catálogo.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\sffamily\bfseries}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textsf{\textbf{Propriedade}} & \textsf{\textbf{Pergunta para a turma}} & \textsf{\textbf{No problema do desconto de 15\%}} \\
+\midrule
+Entrada & Que dados o problema me dá? & preço = 200; desconto = 15 \\
+\midrule
+Definição & Cada passo diz exatamente o que fazer? & desconto em reais = 200~×~15~÷~100 \\
+\midrule
+Efetividade & Dá para fazer com lápis e papel? & uma multiplicação e uma divisão \\
+\midrule
+Finitude & O processo termina? & termina na quarta peça \\
+\midrule
+Saída & O que eu entrego no final? & preço final = R\$ 170,00 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+No programa desse problema, o catálogo inclui de propósito uma peça errada: “preço final = 200 − 15”. Ela reproduz um erro comum, o de tratar “15\%” como “15 reais”. Quando o Bit executa essa peça e mostra R\$ 185,00, a turma compara com o valor esperado e precisa explicar de onde veio a diferença.
+
+\begin{destaque}
+Ao escrever a conta para o Bit, o estudante precisa dizer cada passo, inclusive os que costuma fazer sem pensar.
+\end{destaque}
+
+\section*{As fases de Pólya e o pensamento computacional}
+
+Em 1945, George Pólya publicou \emph{How to Solve It}, traduzido no Brasil como \emph{A arte de resolver problemas}. O livro propõe quatro fases: compreender o problema, estabelecer um plano, executar o plano e fazer o retrospecto. Para cada fase, Pólya sugere perguntas que muitos professores usam até hoje: qual é a incógnita? Quais são os dados? Você conhece um problema correlato? É possível verificar o resultado?
+
+Essas fases têm correspondência com os pilares do pensamento computacional. Compreender o problema envolve abstração: separar o essencial, nomear os dados e guardar em variáveis o que importa. Estabelecer um plano pede decomposição e reconhecimento de padrões. Executar o plano corresponde a escrever e rodar o algoritmo. O retrospecto equivale à depuração, quando o estudante confere o resultado, testa outros casos e verifica se o programa funciona para qualquer número.
+
+\begin{figura}
+\includegraphics[width=\linewidth]{figuras/figura-2.pdf}
+\legenda{As quatro fases de Pólya (acima) e os pilares do pensamento computacional que cada uma mobiliza (abaixo).}
+\end{figura}
+
+\section*{Pensamento computacional na BNCC e na aula de matemática}
+
+Em 2006, Jeannette Wing defendeu, em um artigo curto e muito citado, que o pensamento computacional é uma habilidade para todos, e não só para cientistas da computação. No Brasil, a Resolução CNE/CEB nº 1, de 4 de outubro de 2022, definiu as normas da Computação na Educação Básica, em complemento à BNCC. As habilidades vão da Educação Infantil ao Ensino Médio e se organizam em três eixos: pensamento computacional, mundo digital e cultura digital.
+
+Para a aula de matemática, uma referência útil é a taxonomia de Weintrop e colegas, publicada em 2016 e voltada às aulas de matemática e ciências. Ela agrupa as práticas em quatro famílias: práticas com dados, modelagem e simulação, resolução computacional de problemas e pensamento sistêmico. Nenhuma delas depende de laboratório de informática. Todas pedem que a turma construa, teste e corrija as próprias soluções.
+
+\begin{dica}{Na BNCC Computação.}
+Do 1º ao 5º ano, a habilidade EF15CO02 pede construir e simular algoritmos com sequências, seleções condicionais e repetições. Do 6º ao 9º ano, a EF69CO02 pede elaborar algoritmos com essas mesmas estruturas em uma linguagem de programação. No 7º ano, a EF07CO02 pede analisar programas para detectar e remover erros. Cada ficha do catálogo indica as habilidades correspondentes.
+\end{dica}
+
+\section*{O teorema da volta completa}
+
+Seymour Papert, no livro \emph{Mindstorms} (1980), propôs que as crianças aprendessem geometria programando uma “tartaruga” que anda e gira na tela. Para decidir o comando, o estudante se coloca no lugar da tartaruga e pensa em quanto ela precisa girar em cada canto. Pouco depois, Abelson e diSessa desenvolveram essa ideia no livro \emph{Turtle Geometry} (1981), em que aparece o resultado conhecido como teorema da volta completa da tartaruga: quem percorre um caminho fechado e volta à direção inicial girou, ao todo, um múltiplo de 360°.
+
+O Desafio dos polígonos do Bit trabalha com esse resultado. Para desenhar um hexágono regular, o Bit repete seis vezes “ande 50, gire 60°”. São seis cantos e 6~×~60° = 360°, ou seja, uma volta. No triângulo, são 3~×~120°. No quadrado, 4~×~90°. Assim, a turma chega à fórmula do ângulo externo, 360°~÷~n, a partir do movimento do robô.
+
+\begin{figura}
+\includegraphics[width=\linewidth]{figuras/figura-3.pdf}
+\legenda{Triângulo, quadrado e hexágono fecham com uma volta. A estrela de cinco pontas fecha com duas.}
+\end{figura}
+
+O erro mais comum nessa atividade é colocar 120° para o hexágono, porque esse é o ângulo interno que aparece no livro. O Bit obedece: 6~×~120° = 720°. Ele dá duas voltas e desenha um triângulo, duas vezes. A partir desse resultado, a turma discute a diferença entre o ângulo que o robô gira e o ângulo que fica dentro da figura.
+
+\section*{O erro como informação para o professor}
+
+Em cada ficha do catálogo, a peça errada representa um raciocínio que aparece nas salas de aula: somar denominadores, tratar porcentagem como valor absoluto, esquecer que uma hora tem 60 minutos, confundir juros simples com compostos, usar o seno onde cabe a tangente. Para o professor, a peça que o estudante escolhe indica onde está a dificuldade.
+
+A pesquisa sobre avaliação formativa, sintetizada por Black e Wiliam (1998), mostra que a devolutiva rápida sobre o próprio raciocínio está entre as práticas de maior impacto na aprendizagem. A depuração de programas funciona como uma avaliação formativa: o estudante prevê o resultado, executa, compara, explica e corrige. A literatura de ensino de computação, revisada por McCauley e colegas (2008), defende que essa habilidade seja ensinada de forma explícita.
+
+\section*{Três sugestões para a aula}
+
+\begin{enumerate}
+  \item \textbf{Peça o algoritmo antes da resposta.} Em vez de perguntar quanto dá, peça que o estudante diga o que o Bit precisa fazer, passo a passo. A resposta numérica vem depois, como resultado do programa.
+  \item \textbf{Coloque um erro de propósito.} Entregue um programa com uma peça errada e pergunte qual é. Para encontrá-la, o estudante precisa refazer a conta e justificar cada passo.
+  \item \textbf{Termine com o retrospecto de Pólya.} Pergunte se o programa funciona para qualquer número. Trocar o 200 por uma variável chamada preço é um primeiro passo para a álgebra, e a BNCC Computação trata disso na habilidade EF06CO06, que pede o uso de variáveis (parâmetros) para resolver todos os casos de um problema.
+\end{enumerate}
+
+Nas atividades do catálogo, a turma monta o programa, vê o Bit executar e confere o resultado. Quando o resultado sai errado, a discussão sobre a peça que causou o erro faz parte da aula.
+
+\section*{Referências}
+\begin{referencias}
+  \item Abelson, H.; diSessa, A. Turtle Geometry: The Computer as a Medium for Exploring Mathematics. Cambridge, MA: MIT Press, 1981.
+  \item Black, P.; Wiliam, D. Assessment and classroom learning. Assessment in Education, 5(1), 7–74, 1998.
+  \item Brasil. CNE/CEB. Resolução nº 1, de 4 de outubro de 2022. Define normas sobre Computação na Educação Básica, complemento à BNCC.
+  \item Knuth, D. E. The Art of Computer Programming, v. 1: Fundamental Algorithms. 3. ed. Reading, MA: Addison-Wesley, 1997.
+  \item McCauley, R. et al. Debugging: a review of the literature from an educational perspective. Computer Science Education, 18(2), 67–92, 2008.
+  \item Papert, S. Mindstorms: Children, Computers, and Powerful Ideas. New York: Basic Books, 1980.
+  \item Pólya, G. How to Solve It. Princeton: Princeton University Press, 1945. (Ed. bras.: A arte de resolver problemas.)
+  \item Weintrop, D. et al. Defining computational thinking for mathematics and science classrooms. Journal of Science Education and Technology, 25(1), 127–147, 2016.
+  \item Wing, J. M. Computational thinking. Communications of the ACM, 49(3), 33–35, 2006.
+\end{referencias}
+
+\par\vspace{5mm}\noindent\begin{minipage}{\linewidth}\footnotesize\color{tinta3}\textbf{Nota.} Protótipo conceitual de evolução do BitMath, produto educacional da dissertação “Uso de inteligência artificial na recuperação da aprendizagem matemática na educação básica”, de Karina Depeder Pedreira (Mestrado Profissional em Ensino de Computação, ICMC-USP, 2026). Este texto não é a versão oficial do produto. A IA apoia a mediação docente e não a substitui.\end{minipage}
+\end{document}
